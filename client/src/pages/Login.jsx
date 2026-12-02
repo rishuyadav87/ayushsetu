@@ -4,6 +4,14 @@ import { useAuth } from '../context/AuthContext';
 import { Mail, Lock, LogIn, AlertCircle, Sparkles } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
+const TEST_CREDENTIALS = [
+  { role: 'Student', email: 'student@ayush.edu', password: 'password123' },
+  { role: 'Industry', email: 'industry@ayush.com', password: 'password123' },
+  { role: 'Academician', email: 'academician@ayush.edu', password: 'password123' },
+  { role: 'Institution', email: 'institution@ayush.edu', password: 'password123' },
+  { role: 'Admin', email: 'admin@ayush.gov.in', password: 'admin123' },
+];
+
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,8 +32,14 @@ const Login = () => {
     }
   };
 
+  const fillCredential = (cred) => {
+    setEmail(cred.email);
+    setPassword(cred.password);
+    toast.success(`Filled ${cred.role} test credentials`);
+  };
+
   return (
-    <div className="min-h-screen bg-[#0A0F1E] flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#0A0F1E] flex items-center justify-center px-4 py-10 relative overflow-hidden">
       {/* Background Orbs */}
       <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-indigo-600/20 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] rounded-full bg-purple-600/20 blur-[100px] pointer-events-none" />
@@ -121,6 +135,38 @@ const Login = () => {
             <Link to="/register" className="text-indigo-400 font-semibold hover:text-indigo-300 transition-colors">
               Create account
             </Link>
+          </div>
+
+          {/* Testing Credentials */}
+          <div className="mt-6 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+            <p className="text-xs font-semibold text-indigo-300 mb-1">
+              Testing Credentials
+            </p>
+            <p className="text-xs text-gray-400 mb-3">
+              Note: This is only for the testing credentials, and you can also{' '}
+              <Link to="/register" className="text-indigo-400 underline hover:text-indigo-300">
+                register and check
+              </Link>
+              . Click any role below to auto-fill:
+            </p>
+            <div className="space-y-1.5">
+              {TEST_CREDENTIALS.map((cred) => (
+                <button
+                  key={cred.role}
+                  type="button"
+                  onClick={() => fillCredential(cred)}
+                  className="w-full text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex items-center justify-between gap-2"
+                >
+                  <div>
+                    <span className="text-xs font-semibold text-white">{cred.role}:</span>{' '}
+                    <span className="text-xs text-gray-300">{cred.email}</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-indigo-300 shrink-0">
+                    {cred.password}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
